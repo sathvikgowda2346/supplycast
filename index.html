@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SupplyCast — Clinical Trial Supply Demand Forecasting</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>SupplyCast</h1>
+    <p class="tag">Ranges, not false precision — Monte Carlo kit-demand forecasting for clinical trials.</p>
+  </div>
+  <div class="badge">Novartis NEST 3.0 · PS-04 · Team SoloCircuit<br><span>Prototype · synthetic data only</span></div>
+</header>
+
+<main>
+  <aside class="panel controls">
+    <h2>Study assumptions</h2>
+    <p class="hint">Move any control — the forecast re-runs instantly (2,000 simulated trials, seeded).</p>
+    <div id="controls"></div>
+    <div class="row">
+      <button id="rerun" type="button">Re-run simulation</button>
+      <button id="reset" type="button" class="ghost">Reset defaults</button>
+    </div>
+    <details class="assumptions">
+      <summary>Transparent assumptions</summary>
+      <ul>
+        <li>Enrolment follows a ramp-up curve (site activation) then plateau; each simulated trial enrols faster or slower, but the target is met.</li>
+        <li>Subjects are randomised active : placebo per the ratio; visits happen on schedule with ±1-week window jitter (18% of visits).</li>
+        <li>Discontinuation is spread evenly across visits to match the overall %.</li>
+        <li>Safety stock covers lead-time demand at your service level, capped so stock can be used before expiry at median (P50) demand.</li>
+        <li>All numbers are synthetic planning assumptions — no real trial or patient data.</li>
+      </ul>
+    </details>
+  </aside>
+
+  <section class="content">
+    <div class="kpis" id="kpis"></div>
+
+    <div class="panel">
+      <h2>Weekly kit demand — P10 / P50 / P90</h2>
+      <p class="hint">Shaded band = 80% of simulated trials. Plan supply to the band, not a single line.</p>
+      <canvas id="bandChart" height="320"></canvas>
+      <div class="legend"><span class="sw band"></span>P10–P90 band <span class="sw p50"></span>P50 median <span class="sw actual"></span>Synthetic actuals (first 12 wks) <span class="sw recal"></span>Recalibrated forecast</div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h2>Safety-stock recommendation</h2>
+        <div id="safety"></div>
+      </div>
+      <div class="panel">
+        <h2>Forecast vs actual <span class="synthetic">synthetic actuals</span></h2>
+        <div id="actuals"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Sensitivity — what moves demand most?</h2>
+      <p class="hint">Each assumption varied on its own; bars show change in total P50 kits vs base case.</p>
+      <canvas id="tornado" height="300"></canvas>
+    </div>
+
+    <div class="panel">
+      <h2>Cumulative kits required</h2>
+      <canvas id="cumChart" height="240"></canvas>
+    </div>
+  </section>
+</main>
+<footer>SupplyCast prototype by Sathvik Gowda V R (SoloCircuit) · Runs fully offline · No data leaves this device</footer>
+<script src="sim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
